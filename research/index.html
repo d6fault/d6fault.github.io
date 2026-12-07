@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>D6fault | Research</title>
+<meta name="description" content="Published CVEs and VDP acknowledgments from D6fault: missing authentication, OS command injection, SSRF, stored XSS and session fixation." />
+<link rel="canonical" href="https://d6fault.dev/research/" />
+<link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Research — D6fault" />
+<meta property="og:description" content="Published CVEs across web, ICS/OT and firmware, plus VDP acknowledgments." />
+<meta property="og:image" content="https://d6fault.dev/assets/card-research.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://d6fault.dev/assets/card-research.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@300;400;500;600;700&family=Oxanium:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../site.css?v=28" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Research — D6fault",
+  "url": "https://d6fault.dev/research/",
+  "about": "Published CVE assignments and vulnerability disclosure acknowledgments",
+  "inLanguage": "en"
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="../" class="brand">D6FAULT</a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="../">Home</a>
+    <a href="./" aria-current="page">Research</a>
+    <a href="../blog/">Blog</a>
+    <a href="../about/">About</a>
+    <a href="../contact/">Contact</a>
+    <a href="https://github.com/d6fault" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <a class="back-link" href="../">&larr; index</a>
+
+  <h1 class="article-title">Research</h1>
+
+  <div class="byline">
+    <span>5 CVEs</span>
+    <span class="sep"></span>
+    <span>2 critical</span>
+    <span class="sep"></span>
+    <span>7 VDP acknowledgments</span>
+  </div>
+
+  <article class="writeup">
+
+    <p class="lead">
+      Published vulnerabilities across firmware, industrial devices and web applications. Every entry was
+      reported through coordinated disclosure, credited to a CVE, and acknowledged by the receiving organisation.
+    </p>
+
+    <h2 id="hof">Hall of fame</h2>
+
+    <p>
+      Vulnerability disclosure program acknowledgments for reports accepted by the receiving organisation.
+    </p>
+
+    <ul class="hof-list">
+      <li class="hof">
+        <a href="https://hackerone.com/d6fault" target="_blank" rel="noopener"><span class="hof-mark"><img src="../assets/logos/hackerone.png" alt="" width="56" height="56" /></span><span class="hof-name">HackerOne</span></a>
+        <span class="hof-meta"><span>VDP</span><span>2025</span></span>
+      </li>
+      <li class="hof">
+        <a href="https://doe.responsibledisclosure.com/hc/en-us/articles/360052066474-Acknowledgments" target="_blank" rel="noopener"><span class="hof-mark"><img src="../assets/logos/doe.png" alt="" width="56" height="56" /></span><span class="hof-name">U.S. Department of Energy</span></a>
+        <span class="hof-meta"><span>Synack</span><span>2026</span></span>
+      </li>
+      <li class="hof">
+        <a href="https://hhs.responsibledisclosure.com/hc/en-us/articles/1500000280921-Acknowledgments" target="_blank" rel="noopener"><span class="hof-mark"><img src="../assets/logos/hhs.png" alt="" width="56" height="56" /></span><span class="hof-name">U.S. Department of Health and Human Services</span></a>
+        <span class="hof-meta"><span>Synack</span><span>2025</span></span>
+      </li>
+      <li class="hof">
+        <a href="#proof-dhs" class="hof-name-link"><span class="hof-mark"><img src="../assets/logos/dhs.png" alt="" width="56" height="56" /></span><span class="hof-name">U.S. Department of Homeland Security</span></a>
+        <span class="hof-meta"><span>Bugcrowd</span><span>2026</span></span>
+      </li>
+      <li class="hof">
+        <a href="https://fb6d331c8f530081fa81e12d81678ff8.responsibledisclosure.com/hc/en-us/articles/1500003305722-Acknowledgments" target="_blank" rel="noopener"><span class="hof-mark"><img src="../assets/logos/doj.png" alt="" width="56" height="56" /></span><span class="hof-name">U.S. Department of Justice</span></a>
+        <span class="hof-meta"><span>Synack</span><span>2026</span></span>
+      </li>
+      <li class="hof">
+        <a href="#proof-dot" class="hof-name-link"><span class="hof-mark"><img src="../assets/logos/dot.png" alt="" width="56" height="56" /></span><span class="hof-name">U.S. Department of Transportation</span></a>
+        <span class="hof-meta"><span>Bugcrowd</span><span>2026</span></span>
+      </li>
+      <li class="hof">
+        <a href="https://dominos.responsibledisclosure.com/hc/en-us/articles/360001378594-Acknowledgments" target="_blank" rel="noopener"><span class="hof-mark"><img src="../assets/logos/dominos.png" alt="" width="56" height="56" /></span><span class="hof-name">Domino&rsquo;s</span></a>
+        <span class="hof-meta"><span>Synack</span><span>2026</span></span>
+      </li>
+    </ul>
+
+    <h2>CVEs</h2>
+
+    <ul class="cve-list">
+
+      <li class="cve">
+        <div class="cve-head">
+          <a class="cve-id" href="https://nvd.nist.gov/vuln/detail/CVE-2026-95675" target="_blank" rel="noopener">CVE-2026-95675</a>
+          <span class="cve-sev">Critical &middot; <b>9.8</b> &middot; CWE-78</span>
+        </div>
+        <div class="cve-target">D-Link DAP-1360</div>
+        <p>
+          Unauthenticated OS command injection in the formSystemCheck handler. The ipv4_ping parameter reaches
+          a shell command with no validation, giving root. A separate hardcoded request path marks the caller's
+          source IP as authenticated.
+        </p>
+        <div class="cve-foot">
+          <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-95675" target="_blank" rel="noopener">NVD</a>
+          <a href="../blog/dlink-dap1360-os-command-injection/">Write-up</a>
+        </div>
+      </li>
+
+      <li class="cve">
+        <div class="cve-head">
+          <a class="cve-id" href="https://nvd.nist.gov/vuln/detail/CVE-2026-109439" target="_blank" rel="noopener">CVE-2026-109439</a>
+          <span class="cve-sev">Critical &middot; <b>9.8</b> &middot; CWE-306</span>
+        </div>
+        <div class="cve-target">Lantronix XPress-DR / XPress-DR-I</div>
+        <p>
+          Missing authentication in the CoBos configuration protocol on UDP/30718. Crafted frames read live
+          configuration and overwrite the device address and serial-channel forwarding records, with changes
+          committed to EEPROM.
+        </p>
+        <div class="cve-foot">
+          <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-109439" target="_blank" rel="noopener">NVD</a>
+          <a href="../blog/lantronix-xpress-dr-missing-auth/">Write-up</a>
+        </div>
+      </li>
+
+      <li class="cve">
+        <div class="cve-head">
+          <a class="cve-id" href="https://nvd.nist.gov/vuln/detail/CVE-2026-46393" target="_blank" rel="noopener">CVE-2026-46393</a>
+          <span class="cve-sev">High &middot; <b>7.1</b> &middot; CWE-918</span>
+        </div>
+        <div class="cve-target">@haxtheweb/haxcms-nodejs</div>
+        <p>
+          Server-side request forgery through the createSite endpoint. An authenticated attacker can make the
+          backend send requests to internal services and read the responses back.
+        </p>
+        <div class="cve-foot">
+          <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-46393" target="_blank" rel="noopener">NVD</a>
+        </div>
+      </li>
+
+      <li class="cve">
+        <div class="cve-head">
+          <a class="cve-id" href="https://nvd.nist.gov/vuln/detail/CVE-2026-46401" target="_blank" rel="noopener">CVE-2026-46401</a>
+          <span class="cve-sev">Medium &middot; <b>5.3</b> &middot; CWE-384</span>
+        </div>
+        <div class="cve-target">HAXcms &lt; 26.0.0</div>
+        <p>
+          Session fixation. Authentication tokens stay valid after logout, so a captured session keeps access to
+          private site outlines and settings.
+        </p>
+        <div class="cve-foot">
+          <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-46401" target="_blank" rel="noopener">NVD</a>
+        </div>
+      </li>
+
+      <li class="cve">
+        <div class="cve-head">
+          <a class="cve-id" href="https://nvd.nist.gov/vuln/detail/CVE-2026-23695" target="_blank" rel="noopener">CVE-2026-23695</a>
+          <span class="cve-sev">Medium &middot; <b>5.1</b> &middot; CWE-79</span>
+        </div>
+        <div class="cve-target">Cockpit CMS &le; 2.14.0</div>
+        <p>
+          Stored cross-site scripting in the "Set" field type's Display template option. Input reaches Vue's
+          v-html directive without sanitisation, letting a user with the right permissions inject script into
+          other users' sessions.
+        </p>
+        <div class="cve-foot">
+          <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-23695" target="_blank" rel="noopener">NVD</a>
+        </div>
+      </li>
+
+    </ul>
+
+    <div class="note">
+      <p>
+        Reports are made under coordinated disclosure. Technical details stay withheld until the vendor ships a
+        fix or the disclosure window closes.
+      </p>
+    </div>
+
+  </article>
+</main>
+
+<div class="proof-overlay" id="proof-dhs">
+  <a class="proof-close" href="#hof" aria-label="Close"></a>
+  <img src="../assets/proof/dhs-fema.png" alt="CrowdStream entry: submission accepted on *.FEMA.GOV by D6fault, priority P3, 19 Oct 2026" />
+</div>
+
+<div class="proof-overlay" id="proof-dot">
+  <a class="proof-close" href="#hof" aria-label="Close"></a>
+  <img src="../assets/proof/dot.png" alt="CrowdStream entry: submission accepted on dot.gov by D6fault, priority P3, 24 Nov 2026" />
+</div>
+
+</body>
+</html>

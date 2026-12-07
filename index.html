@@ -1,647 +1,131 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>D6fault | Security Researcher</title>
-<meta name="description" content="Official site of D6fault: web, ICS/OT security researcher and firmware reverse engineer.">
-<link rel="canonical" href="https://d6fault.dev/">
-<link rel="sitemap" href="/sitemap.xml" type="application/xml">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  "dateModified": "2026-09-18",
-  "mainEntity": {
-    "@type": "Person",
-    "name": "D6fault",
-    "alternateName": ["d6fault", "D6faultCTF"],
-    "disambiguatingDescription": "D6fault is an American security researcher and CVE-credited vulnerability reporter, not a hardware error code.",
-    "knowsAbout": ["Web security", "ICS/OT security", "Firmware reverse engineering", "Vulnerability discovery", "Responsible disclosure", "Penetration testing"],
-    "url": "https://d6fault.dev",
-    "sameAs": ["https://www.youtube.com/@D6faultCTF", "https://hackerone.com/d6fault", "https://github.com/d6fault", "https://x.com/d6fault1337", "https://instagram.com/d6fault1337"],
-    "jobTitle": "Security Researcher",
-    "nationality": "American",
-    "description": "American security researcher specializing in web security, ICS/OT security, firmware reverse engineering, and responsible disclosure in government and corporate systems",
-    "hasCredential": ["CVE-2026-23695 (Cockpit CMS stored XSS)", "CVE-2026-46393 (HAXcms SSRF)", "CVE-2026-46401 (HAXcms session fixation)", "CVE-2026-95675 (D-Link DAP-1360 OS command injection)", "CVE-2026-109439 (Lantronix XPress-DR missing authentication)"]
-  }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "D6fault",
-  "url": "https://d6fault.dev",
-  "publisher": { "@type": "Person", "name": "D6fault" },
-  "inLanguage": "en",
-  "abstract": "Security research, published CVEs, vulnerability write-ups, and hall-of-fame listings by D6fault."
-}
-</script>
-<style>
-:root {
-    --bg: #050505;
-    --panel: #0d0d0d;
-    --line: #1c1c1c;
-    --line-2: #2a2a2a;
-    --text: #f5f5f5;
-    --muted: #a3a3a3;
-    --dim: #5c5c5c;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-    font-size: 15px;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-}
-::selection { background: #fff; color: #000; }
-a { color: inherit; }
-
-#top::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(var(--line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 44px 44px;
-    opacity: 0.35;
-    pointer-events: none;
-    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), transparent 85%);
-    mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), transparent 85%);
-}
-#content > * { position: relative; }
-
-#progress {
-    position: fixed;
-    top: 0;
-    left: 320px;
-    right: 0;
-    height: 2px;
-    background: transparent;
-    z-index: 99;
-}
-#progress .bar {
-    height: 100%;
-    width: 0%;
-    background: #fff;
-    transition: width 0.08s linear;
-}
-
-#wrap {
-    display: grid;
-    grid-template-columns: 320px 1px 1fr;
-    min-height: 100vh;
-}
-
-/* ---- sidebar ---- */
-aside {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    padding: 48px 40px;
-    display: flex;
-    flex-direction: column;
-    border-right: 1px solid var(--line);
-}
-.logo img.logo-img { width: 100%; max-width: 200px; height: auto; filter: invert(1); display: block; margin-bottom: 6px; }
-.logo {
-    font-weight: 700;
-    font-size: 1.35rem;
-    letter-spacing: 1px;
-    text-decoration: none;
-    margin-bottom: 6px;
-}
-.logo i { font-style: normal; color: var(--dim); }
-.role {
-    color: var(--dim);
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 44px;
-}
-.side-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    flex: 1;
-}
-.side-nav a {
-    color: var(--muted);
-    text-decoration: none;
-    padding: 9px 0;
-    font-size: 0.95rem;
-    display: flex;
-    justify-content: space-between;
-    transition: 0.15s;
-}
-.side-nav a .n { color: var(--dim); font-size: 0.75rem; padding-top: 2px; }
-.side-nav a:hover { color: #fff; padding-left: 8px; }
-.side-soc {
-    margin-top: 44px;
-    padding-top: 30px;
-    border-top: 1px solid var(--line);
-    display: flex;
-    flex-wrap: wrap;
-}
-.side-soc a {
-    color: var(--dim);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    text-decoration: none;
-    padding: 6px 14px 6px 0;
-    margin-right: 14px;
-    transition: 0.15s;
-}
-.side-soc a:hover { color: #fff; }
-.side-soc a:not(:last-child) {
-    border-right: 1px solid var(--line-2);
-    padding-right: 14px;
-}
-.vline { background: var(--line); height: 100vh; position: sticky; top: 0; }
-
-/* ---- content ---- */
-#content { padding: 60px 70px 80px; }
-section { padding: 70px 0; border-bottom: 1px solid var(--line); }
-section:last-child { border-bottom: none; }
-section:first-child { padding-top: 10px; }
-.s-head {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    margin-bottom: 40px;
-}
-.s-num {
-    color: var(--dim);
-    font-size: 0.75rem;
-    letter-spacing: 2px;
-}
-.s-head h2 {
-    font-size: 1.6rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 5px;
-}
-.s-line { flex: 1; height: 1px; background: var(--line-2); }
-
-/* hero */
-#top {
-    position: relative;
-    overflow: hidden;
-    padding-top: 40px;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 80px;
-}
-#top h1 {
-    font-size: clamp(3rem, 9vw, 6.5rem);
-    font-weight: 800;
-    letter-spacing: -3px;
-    line-height: 1.02;
-    margin-bottom: 26px;
-}
-#top h1 span { color: var(--dim); }
-#top .lead {
-    color: var(--muted);
-    max-width: 620px;
-    font-size: 1rem;
-    margin-bottom: 34px;
-}
-#top .lead strong { color: #fff; }
-.scroll-hint { color: var(--dim); font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; }
-
-#type-art {
-    font-family: inherit;
-    line-height: 1.15;
-    color: #2e2e2e;
-    white-space: pre;
-    display: table;
-    margin: 20px auto 30px;
-    user-select: none;
-    font-size: clamp(0.28rem, calc((100vw - 580px) / 62), 0.62rem);
-    mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), transparent 100%);
-    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), transparent 100%);
-}
-
-/* about + stats */
-.about-cols {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 50px;
-}
-.about-cols p { color: var(--muted); margin-bottom: 18px; }
-.about-cols p:last-child { margin-bottom: 0; }
-.about-cols strong { color: #fff; }
-.stats { display: flex; flex-direction: column; }
-.stat {
-    padding: 20px 0;
-    border-bottom: 1px solid var(--line);
-}
-.stat:last-child { border-bottom: none; }
-.stat .v { font-size: 2.6rem; font-weight: 800; font-family: inherit; }
-.stat .v small { color: var(--dim); font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; margin-left: 8px; }
-
-/* cves */
-.cve-list { display: flex; flex-direction: column; }
-.cve-row {
-    display: grid;
-    grid-template-columns: 200px 120px 1fr;
-    gap: 30px;
-    padding: 28px 0;
-    border-bottom: 1px solid var(--line);
-    transition: 0.15s;
-}
-.cve-row:last-child { border-bottom: none; }
-.cve-row:hover { padding-left: 12px; }
-.cve-row:hover .cid { color: #fff; }
-.cid { color: var(--muted); font-weight: 700; text-decoration: none; transition: 0.15s; font-size: 0.95rem; }
-.cid:hover { color: #fff !important; text-decoration: underline; }
-.sev { color: var(--dim); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; padding-top: 3px; }
-.cve-body .target { color: #fff; font-size: 0.9rem; margin-bottom: 8px; }
-.cve-body .target span { color: var(--dim); margin: 0 10px; }
-.cve-body .tag { color: var(--dim); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 14px; display: block; }
-.cve-body p { color: var(--muted); font-size: 0.9rem; }
-
-/* cve filters */
-.cve-cmd {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 2px;
-    padding-bottom: 22px;
-}
-.cf {
-    background: none;
-    border: none;
-    color: var(--dim);
-    font-family: inherit;
-    font-size: 0.8rem;
-    padding: 8px 14px 8px 0;
-    margin-right: 18px;
-    cursor: pointer;
-    transition: 0.15s;
-}
-.cf:hover { color: var(--muted); }
-.cf:active { transform: translateY(1px); }
-.cf:focus-visible { outline: 1px solid var(--dim); outline-offset: 4px; }
-.cf[aria-pressed="true"] { color: #fff; }
-.cf .cf-n { color: var(--dim); margin-left: 7px; }
-.cf[aria-pressed="true"] .cf-n { color: var(--muted); }
-.cve-row[hidden] { display: none; }
-.cve-groups { display: flex; flex-direction: column; }
-.cve-group {
-    font-size: 0.75rem;
-    font-weight: 400;
-    color: var(--dim);
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    padding: 34px 0 18px;
-    border-bottom: 1px solid var(--line);
-}
-.cve-group:first-child { padding-top: 6px; }
-.cve-group .cve-gn { margin-left: 9px; }
-.cve-group[hidden] { display: none; }
-.cve-count { color: var(--dim); font-size: 0.75rem; margin-left: auto; }
-.cve-empty {
-    color: var(--dim);
-    font-size: 0.8rem;
-    padding: 34px 0;
-}
-.cve-empty code { color: var(--muted); }
-.cve-empty .cf { margin-left: 6px; padding: 0; margin-right: 0; }
-
-/* blog */
-.post-row {
-    display: grid;
-    grid-template-columns: 110px 1fr auto;
-    gap: 30px;
-    align-items: baseline;
-    padding: 30px 0;
-    border-bottom: 1px solid var(--line);
-    transition: 0.15s;
-}
-.post-row:last-child { border-bottom: none; }
-.post-row:hover { padding-left: 12px; }
-.post-row .date { color: var(--dim); font-size: 0.8rem; }
-.post-row h3 {
-    font-size: 1.05rem;
-    font-weight: 400;
-}
-.post-row h3 a { text-decoration: none; transition: 0.15s; }
-.post-row h3 a:hover { color: var(--dim); }
-.post-row .tags { color: var(--dim); font-size: 0.75rem; letter-spacing: 1px; }
-.archive-link {
-    display: inline-block;
-    margin-top: 30px;
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 0.85rem;
-    border: 1px solid var(--line-2);
-    padding: 10px 22px;
-    border-radius: 4px;
-    transition: 0.15s;
-}
-.archive-link:hover { color: #fff; border-color: #fff; }
-
-/* hof */
-.hof-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 20px;
-    padding: 22px 0;
-    border-bottom: 1px solid var(--line);
-    text-decoration: none;
-    transition: 0.15s;
-}
-.hof-row:last-child { border-bottom: none; }
-.hof-row:hover { padding-left: 12px; }
-.hof-org { color: var(--muted); font-weight: 700; transition: 0.15s; }
-.hof-row:hover .hof-org { color: #fff; }
-.hof-type { color: var(--dim); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; }
-.hof-date { color: var(--dim); font-size: 0.8rem; min-width: 50px; text-align: right; }
-
-footer {
-    text-align: center;
-    color: var(--dim);
-    font-size: 0.78rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    padding: 60px 0;
-}
-
-@media (max-width: 900px) {
-    #progress { left: 0; }
-    #wrap { grid-template-columns: 1fr; }
-    .vline { display: none; }
-    aside { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); }
-    .side-nav { flex-direction: row; flex-wrap: wrap; gap: 4px 20px; }
-    .side-nav a { padding: 4px 0; }
-    #content { padding: 40px 28px 60px; }
-    .about-cols { grid-template-columns: 1fr; gap: 30px; }
-    .cve-row { grid-template-columns: 1fr; gap: 10px; }
-    .cve-cmd { gap: 8px; }
-    .cf { padding: 6px 11px; letter-spacing: 1px; }
-    .cve-count { margin-left: 0; width: 100%; }
-    .post-row { grid-template-columns: 1fr; gap: 8px; }
-}
-</style>
+<meta name="description" content="Official site of D6fault: cyber-physical systems and web security researcher, firmware reverse engineer." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="D6fault | Security Researcher" />
+<meta property="og:description" content="Official site of D6fault: cyber-physical systems and web security researcher, firmware reverse engineer." />
+<meta property="og:image" content="https://d6fault.dev/assets/hero-poster.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://d6fault.dev/assets/hero-poster.jpg" />
+<link rel="canonical" href="https://d6fault.dev/" />
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+<link rel="sitemap" href="/sitemap.xml" type="application/xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@300;400;500;600&family=Oxanium:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+  rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=23" />
 </head>
 <body>
-<div id="progress"><div class="bar"></div></div>
-<div id="wrap">
-    <aside>
-        <a class="logo" href="#top"><img src="assets/logo_d6fault.webp" alt="d6fault logo" class="logo-img" width="400" height="427" decoding="async" fetchpriority="high"></a>
-        <div class="role">Security Researcher</div>
-        <nav class="side-nav">
-            <a href="#top">index <span class="n">00</span></a>
-            <a href="#about">about <span class="n">01</span></a>
-            <a href="#research">research <span class="n">02</span></a>
-            <a href="#blog">blog <span class="n">03</span></a>
-            <a href="#hall-of-fame">hall_of_fame <span class="n">04</span></a>
-        </nav>
-        <div class="side-soc">
-            <a href="https://www.youtube.com/@D6faultCTF" target="_blank">YouTube</a>
-            <a href="https://hackerone.com/d6fault" target="_blank">HackerOne</a>
-            <a href="https://github.com/d6fault" target="_blank">GitHub</a>
-            <a href="https://x.com/d6fault1337" target="_blank">X</a>
-            <a href="https://instagram.com/d6fault1337" target="_blank">Instagram</a>
-        </div>
-    </aside>
-    <div class="vline"></div>
 
-    <div id="content">
-        <section id="top">
-            <pre id="type-art"></pre>
-            <h1 id="hero-name"></h1>
-            <p class="lead">Security researcher focusing on <strong>web security</strong>, <strong>ICS/OT security</strong>, <strong>firmware reverse engineering</strong>, and <strong>responsible disclosure</strong> in government and corporate systems.</p>
-            <span class="scroll-hint">scroll to explore ↓</span>
-        </section>
+<header class="site-header">
+  <a href="./" class="brand" aria-label="D6fault home">
+    <span class="brand-mark">D6FAULT</span>
+  </a>
 
-        <section id="about">
-            <div class="s-head"><span class="s-num">01</span><h2>About</h2><span class="s-line"></span></div>
-            <div class="about-cols">
-                <div>
-                    <p><strong>D6fault</strong> is an American security researcher known for identifying and responsibly disclosing cybersecurity vulnerabilities in government and corporate systems.</p>
-                    <p>He began his practical training on TryHackMe at age 13, completing 300+ rooms and developing hands-on expertise across penetration testing and web application security. By 14, he had reported security issues affecting U.S. government entities &mdash; including the <strong>Department of Defense</strong>, <strong>Department of Education</strong>, <strong>Department of Health and Human Services</strong>, the <strong>Department of Energy</strong>, and the <strong>Department of Justice</strong>.</p>
-                    <p>His work focuses on web security, ICS/OT security, firmware reverse engineering, vulnerability discovery, and ethical disclosure through responsible reporting.</p>
-                </div>
-            </div>
-        </section>
+  <nav class="site-nav" aria-label="Primary">
+    <a class="nav-link" href="research/">Research</a>
+    <a class="nav-link" href="blog/">Blog</a>
+    <a class="nav-link" href="about/">About</a>
+    <a class="nav-link" href="contact/">Contact</a>
+    <a class="nav-link nav-external" href="https://github.com/d6fault" target="_blank" rel="noopener">
+      GitHub <span class="ext-arrow" aria-hidden="true"></span>
+    </a>
+  </nav>
 
-        <section id="research">
-            <div class="s-head"><span class="s-num">02</span><h2>Research</h2><span class="s-line"></span><button class="cf" id="cve-link" type="button" title="Copy link to the selected filter">share</button></div>
-            <div class="cve-cmd" role="group" aria-label="Filter CVEs by severity">
-                <button class="cf" type="button" data-sev="all" aria-pressed="true">all<span class="cf-n">5</span></button>
-                <button class="cf" type="button" data-sev="critical" aria-pressed="false">critical<span class="cf-n">2</span></button>
-                <button class="cf" type="button" data-sev="high" aria-pressed="false">high<span class="cf-n">1</span></button>
-                <button class="cf" type="button" data-sev="medium" aria-pressed="false">medium<span class="cf-n">2</span></button>
-                <span class="cve-count" id="cve-count" role="status" aria-live="polite">5 / 5</span>
-            </div>
-                        <div class="cve-groups">
-            <h3 class="cve-group">ics_iot<span class="cve-gn">2</span></h3>
-            <div class="cve-list">
-        <div class="cve-row" data-severity="critical">
-                    <a class="cid" href="https://nvd.nist.gov/vuln/detail/CVE-2026-109439" target="_blank">CVE-2026-109439</a>
-                    <span class="sev">severity: critical &middot; 9.8</span>
-                    <div class="cve-body">
-                        <span class="tag">Lantronix XPress-DR / XPress-DR-I &lt;= 8.1.0.0</span>
-                        <div class="target">Missing Authentication<span>UDP/30718</span>persistent config overwrite</div>
-                        <p>Missing authentication (CWE-306) in the CoBos-family UDP configuration protocol on port 30718. Crafted frames let a remote attacker read live configuration data and overwrite the device IP address and serial-channel forwarding records, with changes committed to EEPROM and persisting across reboots.</p>
-                    </div>
-                </div>
-        <div class="cve-row" data-severity="critical">
-                    <a class="cid" href="https://nvd.nist.gov/vuln/detail/CVE-2026-95675" target="_blank">CVE-2026-95675</a>
-                    <span class="sev">severity: critical &middot; 9.8</span>
-                    <div class="cve-body">
-                        <span class="tag">D-Link DAP-1360</span>
-                        <div class="target">OS Command Injection<span>unauthenticated</span>root RCE</div>
-                        <p>Unauthenticated OS command injection (CWE-78) in the formSystemCheck handler at POST /apply.cgi. The ipv4_ping parameter is passed unsanitized into a shell command via vsprintf and system(), allowing a remote attacker to execute arbitrary commands as root.</p>
-                    </div>
-                </div>
-            </div>
-            <h3 class="cve-group">web<span class="cve-gn">3</span></h3>
-            <div class="cve-list">
-        <div class="cve-row" data-severity="medium">
-                    <a class="cid" href="https://nvd.nist.gov/vuln/detail/CVE-2026-23695" target="_blank">CVE-2026-23695</a>
-                    <span class="sev">severity: medium &middot; 5.1</span>
-                    <div class="cve-body">
-                        <span class="tag">Cockpit CMS &lt;= 2.14.0</span>
-                        <div class="target">Stored XSS<span>authenticated</span>Vue v-html</div>
-                        <p>Stored cross-site scripting in the "Set" field type's Display template option. User-supplied input is processed by an unsafe function and rendered with Vue's v-html directive without sanitization, allowing an authenticated attacker with specific permissions to inject JavaScript into other users' browsers.</p>
-                    </div>
-                </div>
-        <div class="cve-row" data-severity="high">
-                    <a class="cid" href="https://nvd.nist.gov/vuln/detail/CVE-2026-46393" target="_blank">CVE-2026-46393</a>
-                    <span class="sev">severity: high &middot; 7.1</span>
-                    <div class="cve-body">
-                        <span class="tag">@haxtheweb/haxcms-nodejs</span>
-                        <div class="target">SSRF<span>createSite</span>authenticated</div>
-                        <p>By leveraging the createSite endpoint, an authenticated attacker can trick the HAXcms backend into sending requests to and reading responses from arbitrary internal services or unintended local resources, enabling data exfiltration.</p>
-                    </div>
-                </div>
-        <div class="cve-row" data-severity="medium">
-                    <a class="cid" href="https://nvd.nist.gov/vuln/detail/CVE-2026-46401" target="_blank">CVE-2026-46401</a>
-                    <span class="sev">severity: medium &middot; 5.3</span>
-                    <div class="cve-body">
-                        <span class="tag">HAXcms &lt; 26.0.0</span>
-                        <div class="target">Session Fixation<span>logout</span>token persistence</div>
-                        <p>Improper session management where authentication tokens remain valid after logout. When a user logs out, their session is not properly terminated, allowing session hijacking and unauthorized access to private site outlines and settings.</p>
-                    </div>
-                </div>
-            </div>
-            </div>
-<p class="cve-empty" id="cve-empty" hidden>no matches for <code>--severity <span id="cve-empty-sev"></span></code> &middot; <button class="cf" type="button" id="cve-reset">clear</button></p>
-        </section>
+  <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+</header>
 
-        <section id="blog">
-            <div class="s-head"><span class="s-num">03</span><h2>Blog</h2><span class="s-line"></span></div>
-            <div class="post-row">
-                <span class="date">2026.09.18</span>
-                <h3><a href="blog/dlink-dap1360-os-command-injection/">OS Command Injection in D-Link DAP-1360 formSystemCheck Handler</a></h3>
-                <span class="tags">firmware / cmdi / dlink</span>
-            </div>
-            <a class="archive-link" href="blog/index.html">view archive &rarr;</a>
-        </section>
+<section class="hero">
+  <div class="hero-art" aria-hidden="true">
+    <video
+      class="hero-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster="assets/hero-poster.jpg">
+      <source src="assets/hero-bg.webm" type="video/webm" />
+      <source src="assets/hero-bg.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-scrim"></div>
+    <div class="hero-scanlines"></div>
+    <div class="hero-noise"></div>
+  </div>
 
-        <section id="hall-of-fame">
-            <div class="s-head"><span class="s-num">04</span><h2>Hall of Fame</h2><span class="s-line"></span></div>
-            <a class="hof-row" href="https://hackerone.com/d6fault" target="_blank">
-                <span class="hof-org">HackerOne</span>
-                <span class="hof-type">VDP</span>
-                <span class="hof-date">2025</span>
-            </a>
-            <a class="hof-row" href="https://hhs.responsibledisclosure.com/hc/en-us/articles/1500000280921-Acknowledgments" target="_blank">
-                <span class="hof-org">Synack &middot; hhs.gov</span>
-                <span class="hof-type">VDP</span>
-                <span class="hof-date">2025</span>
-            </a>
-            <a class="hof-row" href="https://doe.responsibledisclosure.com/hc/en-us/articles/360052066474-Acknowledgments" target="_blank">
-                <span class="hof-org">Synack &middot; doe.gov</span>
-                <span class="hof-type">VDP</span>
-                <span class="hof-date">2026</span>
-            </a>
-            <a class="hof-row" href="https://fb6d331c8f530081fa81e12d81678ff8.responsibledisclosure.com/hc/en-us/articles/1500003305722-Acknowledgments" target="_blank">
-                <span class="hof-org">Synack &middot; doj.gov</span>
-                <span class="hof-type">VDP</span>
-                <span class="hof-date">2026</span>
-            </a>
-            <a class="hof-row" href="https://dominos.responsibledisclosure.com/hc/en-us/articles/360001378594-Acknowledgments" target="_blank">
-                <span class="hof-org">Synack &middot; Domino's</span>
-                <span class="hof-type">VDP</span>
-                <span class="hof-date">2026</span>
-            </a>
-        </section>
+  <div class="hero-inner">
+    <div class="hero-mark">
+      <h1 class="hero-title">
+        <span class="line">D6FAULT</span>
+      </h1>
+      <div class="hero-rule" aria-hidden="true"></div>
     </div>
-</div>
-<footer>&copy; 2026 &mdash; d6fault</footer>
+
+    <p class="hero-copy">
+      Cyber-physical systems security and web security.
+    </p>
+
+    <a class="hero-scroll" href="#explore">
+      <span>Explore</span>
+      <span class="scroll-arrow" aria-hidden="true">&darr;</span>
+    </a>
+  </div>
+</section>
+
+<section class="explore" id="explore">
+  <div class="explore-inner">
+    <h2 class="explore-heading" data-reveal>Explore my Work</h2>
+
+    <div class="grid">
+
+      <article class="card card--podcast" data-reveal>
+        <div class="card-media"></div>
+        <div class="card-body">
+          <h3 class="card-title">About</h3>
+          <p class="card-desc">American security researcher.</p>
+          <a class="card-link" href="about/">Read the story <span class="card-arrow" aria-hidden="true"></span></a>
+        </div>
+      </article>
+
+      <article class="card card--projects" data-reveal>
+        <div class="card-media"></div>
+        <div class="card-body">
+          <h3 class="card-title">Research</h3>
+          <p class="card-desc">Published CVEs in web, ICS/OT and firmware. Acknowledged on HackerOne and federal disclosure programs.</p>
+          <a class="card-link" href="research/">View the CVEs <span class="card-arrow" aria-hidden="true"></span></a>
+        </div>
+      </article>
+
+      <article class="card card--blogs" data-reveal>
+        <div class="card-media"></div>
+        <div class="card-body">
+          <h3 class="card-title">Blog</h3>
+          <p class="card-desc">Technical write-ups from the field.</p>
+          <a class="card-link" href="blog/">Read the stories <span class="card-arrow" aria-hidden="true"></span></a>
+        </div>
+      </article>
+
+      <article class="card card--content" data-reveal>
+        <div class="card-media"></div>
+        <div class="card-body">
+          <h3 class="card-title">Get in touch</h3>
+          <p class="card-desc">Open to research collaboration. The fastest route is Discord, also Instagram and Email.</p>
+          <a class="card-link" href="contact/">Contact D6fault <span class="card-arrow" aria-hidden="true"></span></a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+<script src="script.js?v=2"></script>
 </body>
 </html>
-<script>
-const name = "D6fault";
-const el = document.getElementById("hero-name");
-let i = 0;
-function tick() {
-    if (i <= name.length) {
-        el.innerHTML = name.slice(0, i) + '<span>_</span>';
-        i++;
-        setTimeout(tick, 160);
-    }
-}
-tick();
-
-const artLines = ["             )~                                                                        !            ","             .%q;                                                                    C@?            ","              q@@Y'                                                                n%B8.            ","             ')@@@@Cl                                                           :L@BBB).            ","               o@@@@@Zl\"                                                    . +8B@@@@p              ","               :&B$@Wz$avk~'  .                                        . .\"w@]kB@@@@B?              ","                xB@@`W@@\\@B@@%Z>                                      LB%@B@dU]@@@@B/               ","                .X$r%@@@c@@$@@@@BYCYJZn<                     \"jLkx%B@@@@@@@#!BXo@@@L'               ","                 ./U@@@@c#@@@@B@wO@@v@@@B@@$@BBBk(YZW8B@@@$@@@@%;[*@@@@@$@Bx%Baf@BC                 ","                   v@@B@hn@@@@@UxBB%wz@@@@@@@@@@|8Bt%@$@$@@@@@Bc*%_&$@@@@BLQB@@|kC                  ","                    }%@@% B@@$onB@@@@xk@@@@@@@B&nB@Xh@@@@$@@BB*|BBkLB@@@@kv@@@@%\"                   ","                     ;aB%xa@@wx@@@@@@WuB@@$@@@@_*@@Wi%B@@@@@B&<%%@@|b%@$BtB$@@b\"                    ","                       tB*X@o\\B@@@@@$@YO@@@@@@bY@@@@0ZBB@@@@@Jo@@@@@/@BB/h@BBr                      ","                       ..OY*x@@@@$@$@$@f8@@@@@v@@@@@@v@$@@@@a{@@@@@@pX@hJB@0                        ","                         . !%@@$$@@$@@@hU@@@@a\\@@@@@@xh@@@BBt%@@@@@@Bnql&O.                         ","                             -BB$@@$$@@@/k@@BiW$@@@@@B;B@@@LkB@@@@@@B@])                            ","                               \"t%@@@@@@@j@Bq0@@@@@@@@00BBqrB@@@@B@%n^.                             ","                               . .'~m%@@@0pB\\&@@@@@@@@8x@@uBB@@@Z+'..                               ","                                       I-viQJ@$@@@@@@@@Xwr0Y?I"];
-
-(function cveFilter() {
-    const filters = Array.from(document.querySelectorAll(".cf[data-sev]"));
-    const rows = Array.from(document.querySelectorAll(".cve-row"));
-    const empty = document.getElementById("cve-empty");
-    const emptySev = document.getElementById("cve-empty-sev");
-    const count = document.getElementById("cve-count");
-    const link = document.getElementById("cve-link");
-    if (!filters.length || !rows.length) return;
-
-    const VALID = filters.map(f => f.dataset.sev);
-    const TOTAL = rows.length;
-    const groups = Array.from(document.querySelectorAll(".cve-group"));
-
-    function apply(sev, { scroll = false } = {}) {
-        let shown = 0;
-        rows.forEach(row => {
-            const match = sev === "all" || row.dataset.severity === sev;
-            row.hidden = !match;
-            if (match) shown++;
-        });
-        groups.forEach(g => {
-            const next = g.nextElementSibling;
-            const groupShown = next && Array.from(next.querySelectorAll(".cve-row")).some(r => !r.hidden);
-            g.hidden = !groupShown;
-        });
-        filters.forEach(f => f.setAttribute("aria-pressed", String(f.dataset.sev === sev)));
-        empty.hidden = shown !== 0;
-        emptySev.textContent = sev;
-        count.textContent = `${shown} / ${TOTAL}`;
-        if (scroll && sev !== "all") {
-            document.getElementById("research").scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-    }
-
-    filters.forEach(f => f.addEventListener("click", () => {
-        apply(f.dataset.sev);
-        history.replaceState(null, "", f.dataset.sev === "all" ? location.pathname + location.search : "#research=" + f.dataset.sev);
-    }));
-
-    document.getElementById("cve-reset").addEventListener("click", () => {
-        apply("all");
-        history.replaceState(null, "", location.pathname + location.search);
-    });
-
-    link.addEventListener("click", () => {
-        const sev = filters.find(f => f.getAttribute("aria-pressed") === "true").dataset.sev;
-        const url = location.origin + location.pathname + (sev === "all" ? "" : "#research=" + sev);
-        const done = () => {
-            link.textContent = "copied";
-            setTimeout(() => { link.textContent = "share"; }, 1400);
-        };
-        if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, done);
-        else done();
-    });
-
-    function fromHash() {
-        const m = location.hash.match(/^#research(?:=([a-z]+))?$/);
-        if (!m) return null;
-        return VALID.includes(m[1] || "") ? m[1] : "all";
-    }
-
-    const initial = fromHash();
-    if (initial && initial !== "all") apply(initial, { scroll: true });
-    else apply("all");
-
-    window.addEventListener("hashchange", () => {
-        const sev = fromHash();
-        if (sev) apply(sev, { scroll: sev !== "all" });
-    });
-})();
-
-(function fastType() {
-    const element = document.getElementById("type-art");
-    let lineIdx = 0;
-    const interval = setInterval(() => {
-        if (lineIdx < artLines.length) {
-            element.textContent += artLines[lineIdx].trimEnd() + "\n";
-            lineIdx++;
-        } else {
-            clearInterval(interval);
-        }
-    }, 20);
-})();
-
-const bar = document.querySelector("#progress .bar");
-window.addEventListener("scroll", () => {
-    const h = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.width = (window.scrollY / h * 100) + "%";
-});
-</script>
