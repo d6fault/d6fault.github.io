@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>D6fault | Blog</title>
+<meta name="description" content="Security research write-ups by D6fault: vulnerability analysis, firmware exploitation, and responsible disclosure." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="D6fault | Blog" />
+<meta property="og:description" content="Security research write-ups by D6fault: vulnerability analysis, firmware exploitation, and responsible disclosure." />
+<meta property="og:image" content="https://d6fault.dev/assets/blog-header.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://d6fault.dev/assets/blog-header.jpg" />
+<link rel="canonical" href="https://d6fault.dev/blog/" />
+<link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+<link rel="sitemap" href="/sitemap.xml" type="application/xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@300;400;500;600;700&family=Oxanium:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../site.css?v=28" />
+</head>
+<body>
+
+<header class="site-header">
+  <a href="../" class="brand">D6FAULT</a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="../">Home</a>
+    <a href="../research/">Research</a>
+    <a href="./" aria-current="page">Blog</a>
+    <a href="../about/">About</a>
+    <a href="../contact/">Contact</a>
+    <a href="https://github.com/d6fault" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+
+<div class="page-bg" aria-hidden="true">
+  <div class="page-bg-img"></div>
+  <div class="page-scrim"></div>
+  <div class="page-scanlines"></div>
+</div>
+
+<main class="wrap">
+  <a class="back-link" href="../">&larr; index</a>
+
+  <div class="feed">
+
+    <article class="post post--img" data-tags="firmware" style="--card-img: url('../assets/post-banner.jpg')">
+      <div class="post-media"></div>
+      <div class="post-body">
+        <h3><a href="dlink-dap1360-os-command-injection/">A ping form gave me root on the D-Link DAP-1360</a></h3>
+        <p class="post-excerpt">An unvalidated ping parameter that hands over a root shell, and a hardcoded path that marks your IP as logged in. CVE-2026-95675, CVSS 9.8.</p>
+        <div class="post-foot">
+          <span>2026.09.18 &middot; 11 min</span>
+          <span class="read">Read <span class="arw" aria-hidden="true"></span></span>
+        </div>
+      </div>
+    </article>
+
+    <article class="post post--img" data-tags="ics" style="--card-img: url('../assets/lantronix-banner.jpg')">
+      <div class="post-media"></div>
+      <div class="post-body">
+        <h3><a href="lantronix-xpress-dr-missing-auth/">An IP address is all it takes to knock 1,000+ Lantronix gateways offline</a></h3>
+        <p class="post-excerpt">No authentication on UDP/30718 and no source restriction, so an IP address is the whole attack surface. 1,000+ are exposed and there is no patch coming.</p>
+        <div class="post-foot"><span>2026.08.12</span><span class="read">Read <span class="arw" aria-hidden="true"></span></span></div>
+      </div>
+    </article>
+
+  </div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>D6fault | An IP address is all it takes to knock 1,000+ Lantronix gateways offline</title>
+<meta name="description" content="Missing authentication in the Lantronix XPress-DR CoBos configuration protocol on UDP/30718. An IP address is all it takes, 1,000+ are exposed, and there is no patch. CVE-2026-109439." />
+<link rel="canonical" href="https://d6fault.dev/blog/lantronix-xpress-dr-missing-auth/" />
+<link rel="icon" href="../../assets/icons/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="An IP address is all it takes to knock 1,000+ Lantronix gateways offline" />
+<meta property="og:description" content="No authentication on UDP/30718 and no source restriction. If the port answers from the internet, an IP address is the whole attack surface. No patch is coming." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content="https://d6fault.dev/assets/lantronix-banner.jpg" />
+<meta name="twitter:image" content="https://d6fault.dev/assets/lantronix-banner.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@300;400;500;600;700&family=Oxanium:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../site.css?v=28" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "An IP address is all it takes to knock 1,000+ Lantronix gateways offline",
+  "description": "Missing authentication in the Lantronix XPress-DR CoBos configuration protocol on UDP/30718, with changes committed to EEPROM and persisting across reboots.",
+  "datePublished": "2026-08-12",
+  "author": { "@type": "Person", "name": "D6fault", "url": "https://d6fault.dev", "sameAs": ["https://www.youtube.com/@D6faultCTF", "https://github.com/d6fault"] },
+  "publisher": { "@type": "Person", "name": "D6fault" },
+  "image": "https://d6fault.dev/assets/lantronix-banner.jpg",
+  "inLanguage": "en",
+  "about": "Lantronix XPress-DR and XPress-DR-I firmware 8.1.0.0 and earlier, missing authentication (CWE-306) in the CoBos-family UDP configuration protocol on port 30718.",
+  "proficiencyLevel": "Expert"
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="../../" class="brand">D6FAULT</a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="../../">Home</a>
+    <a href="../../research/">Research</a>
+    <a href="../" aria-current="page">Blog</a>
+    <a href="../../about/">About</a>
+    <a href="../../contact/">Contact</a>
+    <a href="https://github.com/d6fault" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <a class="back-link" href="../">&larr; blog</a>
+
+  <h1 class="article-title">An IP address is all it takes to knock 1,000+ Lantronix gateways offline</h1>
+
+  <div class="byline">
+    <span>2026.08.12</span>
+    <span class="sep"></span>
+    <span>Lantronix XPress-DR / XPress-DR-I</span>
+    <span class="sep"></span>
+    <span>&le; 8.1.0.0</span>
+    <span class="sep"></span>
+    <span>~9 min</span>
+  </div>
+
+  <div class="banner">
+    <img src="../../assets/lantronix-banner.jpg" alt="Dithered black and white illustration of a face dissolving into particles, with a hand holding a small burst of light" width="735" height="414" />
+  </div>
+
+  <article class="writeup">
+
+    <p class="lead">
+      The XPress-DR is a serial-to-Ethernet converter. It sits in a cabinet next to a piece of industrial
+      equipment and turns RS-232 into TCP so an old controller can be reached over the network. Firmware 8.1.0.0
+      and earlier run a UDP configuration protocol on port 30718 with no authentication on it at all. If the port
+      answers from the internet, the only thing an attacker needs is the device's IP address.
+    </p>
+
+    <h2>What the protocol is for</h2>
+
+    <p>
+      Port 30718 is a discovery and configuration channel. A device answers on it with its current settings, and
+      it accepts writes back: the IP address, the serial-channel forwarding records, and other configuration
+      fields. The device commits those writes to EEPROM, so they survive a reboot.
+    </p>
+
+    <p>
+      Discovery protocols like this exist because these devices are usually installed by someone standing in
+      front of them with a laptop, and a broadcast that finds the box without an IP address is convenient. The
+      convenience is why it ships enabled.
+    </p>
+
+    <h2>What's missing</h2>
+
+    <p>
+      There is no credential check anywhere on the path. One UDP datagram is enough to read the configuration or
+      change it, and the device treats a request from the internet exactly like one from the next rack in the
+      same cabinet. That's CWE-306, missing authentication for a critical function.
+    </p>
+
+    <h2>Which units are affected</h2>
+
+    <p>
+      Every unit in the line. The flaw applies to all CoBos firmware through 8.1.0.0, and 8.1.0.0 is the last
+      release Lantronix shipped for the series, so there's no version to upgrade to that fixes it.
+    </p>
+
+    <p>
+      The discontinuation notice lists the final part numbers as <code>XSDRSN-03</code> for the standard
+      serial-to-Ethernet server and <code>XSDRIN-03</code> for the XPress-DR-I industrial automation variant.
+      Earlier revisions, <code>XSDRSN-01</code>, <code>XSDRSN-02</code>, <code>XSDRIN-01</code> and
+      <code>XSDRIN-02</code>, run earlier CoBos builds and carry the same defect.
+    </p>
+
+    <p>
+      The listed replacement is the XPress-DR+ (<code>XSDR22000-01</code>). It isn't named in this CVE, but it
+      speaks the same discovery and configuration protocol on 30718, so the port needs the same treatment if you
+      migrate to it.
+    </p>
+
+    <h2>Why there's no proof of concept here</h2>
+
+    <p>
+      The exploit for this is a packet layout and a handful of field writes. Publishing it turns a port scan into
+      a working takeover for every exposed device, and there is no patch coming for hardware this old. The CVE
+      record describes the class and the impact. The frame format stays with Lantronix and the coordination
+      centre.
+    </p>
+
+    <h2>How many are reachable</h2>
+
+    <p>
+      Shodan answers the question better than a scan could. A search for <code>port:30718</code> returns
+      <strong>4,900</strong> hosts responding on the port:
+    </p>
+
+    <div class="stat-grid">
+      <div class="stat"><b>4,900</b><span>hosts on UDP/30718</span></div>
+      <div class="stat"><b>1,603</b><span>United States</span></div>
+      <div class="stat"><b>1,036</b><span>Japan</span></div>
+      <div class="stat"><b>365</b><span>Sweden</span></div>
+    </div>
+
+    <p>
+      The country spread runs the way you'd expect for industrial serial hardware. After the US and Japan come
+      Sweden at 365, the UK at 259, China at 171, and the Czech Republic at 137. Smaller clusters sit in Korea,
+      Spain, Singapore, Belgium, Canada and Israel.
+    </p>
+
+    <p>
+      The organization facet is almost entirely carriers: BIGLOBE at 755, Verizon Business 229, Comcast 181,
+      i2ts 166, Charter 165. Those are netblock owners rather than operators, so the addresses sit on business
+      and consumer connections. That fits small sites and single-device installs more than large plants, and it
+      means the exposure is spread thin across a lot of networks instead of concentrated in a few.
+    </p>
+
+    <p>
+      Don't read the product facet as a model list. Shodan labels roughly 1,600 of these hosts with strings like
+      <code>X90</code>, <code>X50</code>, <code>U3N</code> and <code>FXW</code>, and those are Lantronix
+      discovery-protocol hardware type codes, not retail names. They identify firmware targets across the
+      XPort, xPico, UDS and MatchPort lines. A handful of the entries are mangled where binary bytes from the
+      reply bled into the parsed string.
+    </p>
+
+    <p>
+      The XPress-DR reports as a generic CoBos target, often an <code>X5</code> or <code>X9</code> code, so it
+      can't be separated out of that list. The 4,900 figure bounds the reachable CoBos-era population, not the
+      number of XPress-DR units.
+    </p>
+
+    <figure class="figure figure--narrow">
+      <div class="figure-media">
+        <img src="../../assets/shodan_count.png" alt="Shodan results for port 30718 showing 4,900 total results, top countries led by the United States and Japan, and top organizations led by BIGLOBE" width="444" height="763" />
+      </div>
+      <figcaption>
+        <span class="fig-n">Fig. 01</span>
+        <span>Shodan results for <code>port:30718</code> at the time of writing.</span>
+      </figcaption>
+    </figure>
+
+    <p>
+      Every host in that count answered a probe from outside its own network, which is the only reason Shodan
+      has it. Reachability isn't in question for them. What is unknown is how many would accept a write: some may
+      be patched, some may be a different product sharing the port, and some may reject the frames. Shodan's UDP
+      coverage is also weaker than its TCP coverage, so 4,900 is a floor. The real population of listening
+      devices is larger, and the share that accepts an unauthenticated write is unknown without touching them.
+    </p>
+
+    <p>
+      You can run the query yourself:
+      <a href="https://www.shodan.io/search?query=port%3A30718" target="_blank" rel="noopener">shodan.io/search?query=port:30718</a>.
+    </p>
+
+    <h2>What an attacker gets</h2>
+
+    <p>
+      The gateway is the failure point. Change the forwarding records and every device on the serial side loses
+      its path to whatever was talking to it. Change the gateway's own address and it disappears from the
+      management system entirely. The connected equipment keeps running, keeps powered, and stops being
+      reachable.
+    </p>
+
+    <p>
+      Rebooting doesn't recover it. The writes land in EEPROM, so the device comes back with the attacker's
+      configuration still in place.
+    </p>
+
+    <h2>No patch is coming</h2>
+
+    <p>
+      8.1.0.0 is the final firmware for a discontinued series, and the fix for a missing authentication check is
+      a firmware change. There isn't going to be one.
+    </p>
+
+    <h2>What to do about it</h2>
+
+    <p>
+      Block 30718 at the perimeter first. If the device answers discovery from the internet, that is the bug
+      being exploited, and internal segmentation does nothing about it. Then restrict the port internally to the
+      management hosts that need discovery and drop it everywhere else.
+    </p>
+
+    <p>
+      Since there's no patch, the network is the only control left. Anything that can route a UDP datagram to
+      that port can reconfigure the box, and the box will not tell you it happened.
+    </p>
+
+    <div class="note">
+      <p>
+        CVE-2026-109439 &middot; CWE-306 &middot; CVSS 9.8. Affects Lantronix XPress-DR and XPress-DR-I,
+        firmware 8.1.0.0 and earlier.
+      </p>
+      <p>
+        References:
+        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-109439" target="_blank" rel="noopener">NVD</a>,
+        <a href="https://cwe.mitre.org/data/definitions/306.html" target="_blank" rel="noopener">CWE-306</a>.
+      </p>
+    </div>
+
+  </article>
+</main>
+
+</body>
+</html>

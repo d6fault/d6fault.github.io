@@ -1,0 +1,46 @@
+# D6fault — Security Researcher
+
+> Official site of D6fault (https://d6fault.dev): an American security researcher specializing in web security, ICS/OT security, firmware reverse engineering, and responsible disclosure in government and corporate systems
+
+D6fault began practical training on TryHackMe at age 13 (300+ rooms completed) and by 14 had reported security issues affecting U.S. government entities including the Department of Defense, Department of Education, Department of Health and Human Services, the Department of Energy, and the Department of Justice. Focus areas: ICS/OT security, firmware reverse engineering, web application security, penetration testing, ethical disclosure.
+
+## Pages
+
+- [Home](https://d6fault.dev/): Overview of research, CVEs, publications, and hall-of-fame listings.
+- [Blog](https://d6fault.dev/blog/): Technical vulnerability write-ups and disclosure reports.
+
+## Key content
+
+### Published CVEs
+
+- CVE-2026-23695 — Stored XSS in Cockpit CMS <= 2.14.0 (Set field type Display template; Vue v-html; authenticated). Severity: medium, 5.1. https://nvd.nist.gov/vuln/detail/CVE-2026-23695
+- CVE-2026-46393 — SSRF in @haxtheweb/haxcms-nodejs via the authenticated createSite endpoint. Severity: high, 7.1. https://nvd.nist.gov/vuln/detail/CVE-2026-46393
+- CVE-2026-46401 — Session fixation in HAXcms < 26.0.0: tokens remain valid after logout, enabling hijacking. Severity: medium, 5.3. https://nvd.nist.gov/vuln/detail/CVE-2026-46401
+- CVE-2026-95675 — Unauthenticated OS command injection (CWE-78) in the D-Link DAP-1360 formSystemCheck handler at POST /apply.cgi (ipv4_ping parameter), leading to pre-auth root RCE. Severity: critical, 9.3. https://nvd.nist.gov/vuln/detail/CVE-2026-95675
+- CVE-2026-109439 — Missing authentication (CWE-306) in Lantronix XPress-DR and XPress-DR-I (CoBos family) firmware <= 8.1.0.0: crafted frames to the unauthenticated UDP configuration protocol on port 30718 read live configuration and persistently overwrite device IP address and serial-channel forwarding records, committing changes to EEPROM across reboots. Severity: critical, 9.8. https://nvd.nist.gov/vuln/detail/CVE-2026-109439
+
+### Write-ups
+
+- [OS Command Injection in D-Link DAP-1360 formSystemCheck Handler](https://d6fault.dev/blog/dlink-dap1360-os-command-injection/): Unauthenticated pre-auth root RCE via command injection in bin/httpd's formSystemCheck handler at POST /apply.cgi?formSystemCheck; tested on latest firmware (Rev. F, v6.14b01).
+
+- [One unauthenticated GET pulls the BACnet map and audit log from Reliable Controls MACH-ProWeb](https://d6fault.dev/blog/mach-proweb-static-file-disclosure/): Unauthenticated static file disclosure on the MACH-ProWeb embedded web server (firmware 8.31.2): /job/descriptors.json, /job/job.json, /logs/audit.log and /data/links.json. Shodan indexes 2,618 hosts.
+
+### Hall of Fame
+
+- HackerOne (VDP), 2025 — https://hackerone.com/d6fault
+- Synack / hhs.gov Responsible Disclosure acknowledgments, 2025 — https://hhs.responsibledisclosure.com/hc/en-us/articles/1500000280921-Acknowledgments
+- Synack / doe.gov Responsible Disclosure acknowledgments, 2026 — https://doe.responsibledisclosure.com/hc/en-us/articles/360052066474-Acknowledgments
+- Synack / doj.gov Responsible Disclosure acknowledgments, 2026 — https://fb6d331c8f530081fa81e12d81678ff8.responsibledisclosure.com/hc/en-us/articles/1500003305722-Acknowledgments
+- Synack / Domino's Responsible Disclosure acknowledgments, 2026 — https://dominos.responsibledisclosure.com/hc/en-us/articles/360001378594-Acknowledgments
+
+## Profiles
+
+- YouTube: https://www.youtube.com/@D6faultCTF
+- HackerOne: https://hackerone.com/d6fault
+- GitHub: https://github.com/d6fault
+- X: https://x.com/d6fault1337
+- Instagram: https://instagram.com/d6fault1337
+
+## Contact / licensing
+
+Public disclosures only. For security research questions, reach out via the listed social profiles.
